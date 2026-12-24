@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="132" viewBox="0 0 280 132" fill="none">
+  <defs>
+    <linearGradient id="card" x1=".1" y1="0" x2=".96" y2=".92">
+      <stop stop-color="#FF8B67"/><stop offset=".42" stop-color="#FF5847"/><stop offset="1" stop-color="#F52240"/>
+    </linearGradient>
+    <linearGradient id="paper" x1=".1" y1=".1" x2=".89" y2=".92">
+      <stop stop-color="white"/><stop offset=".6" stop-color="#FFFDFC"/><stop offset="1" stop-color="#F9E4E4"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".6" y1=".05" x2=".45" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#F0CFCF"/>
+    </linearGradient>
+    <linearGradient id="shine" x1=".15" y1="0" x2=".45" y2="1">
+      <stop stop-color="white" stop-opacity=".4"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="note" x1=".1" y1=".15" x2=".6" y2="1">
+      <stop stop-color="#FF7453"/><stop offset="1" stop-color="#EF2945"/>
+    </linearGradient>
+    <filter id="blur" x="-.4" y="-1" width="1.8" height="3">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="soft" x="-.4" y="-.4" width="1.8" height="2">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#9B2736" flood-opacity=".13"/>
+    </filter>
+    <filter id="red" x="-.4" y="-.4" width="1.8" height="2">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#D92033" flood-opacity=".21"/>
+    </filter>
+  </defs>
+  <ellipse cx="145" cy="115" rx="62" ry="5" fill="#DA5449" opacity=".13" filter="url(#blur)"/>
+  <g transform="rotate(12 175 65)" filter="url(#soft)">
+    <rect x="141" y="31" width="63" height="67" rx="14" fill="#F3C6C7"/>
+    <rect x="141" y="28" width="63" height="67" rx="14" fill="url(#paper)" stroke="url(#edge)" stroke-width="1.5"/>
+    <path d="M166 55c0-2 1-3 3-4l17-5c2-.5 4 .4 4 3v22c0 5-8 8-11 5s-.7-8 4-9l2-.4V54l-14 4v17c0 5.4-8.5 8.8-11.4 5.4-3-3.4-.3-8.2 4.4-9.2l2-.4Z" fill="url(#note)"/>
+  </g>
+  <g transform="rotate(-10 117 63)" filter="url(#red)">
+    <rect x="75" y="32" width="88" height="66" rx="16" fill="#E82236"/>
+    <rect x="75" y="29" width="88" height="66" rx="16" fill="url(#card)" stroke="#FF9381" stroke-width="1"/>
+    <path d="M77 57V45c0-8 6-14 14-14h55c6 0 10 2 13 7-21 18-46 28-82 19Z" fill="url(#shine)" opacity=".42"/>
+    <path d="M110 51c0-3 3.3-4.7 6-3.2l20 12.1c2.6 1.6 2.6 5.1 0 6.7l-20 11.8c-2.7 1.6-6-.3-6-3.3Z" fill="#D8282E" opacity=".3"/>
+    <path d="M109 49c0-3 3.3-4.7 6-3.2l20 12.1c2.6 1.6 2.6 5.1 0 6.7l-20 11.8c-2.7 1.6-6-.3-6-3.3Z" fill="url(#paper)"/>
+  </g>
+  <path d="M57 43c0 6 3 9 9 9-6 0-9 3-9 9 0-6-3-9-9-9 6 0 9-3 9-9Z" fill="#FF886F"/>
+  <path d="M209 12c0 6 2 9 8 9-6 0-8 3-8 8 0-5-3-8-8-8 5 0 8-3 8-9Z" fill="#FF594F"/>
+  <circle cx="75" cy="22" r="2.4" fill="#FFA486"/>
+  <path d="M224 76c0 4 2 6 6 6-4 0-6 2-6 6 0-4-2-6-6-6 4 0 6-2 6-6Z" fill="#FFA080"/>
+</svg>

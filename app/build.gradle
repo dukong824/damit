@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+def prepareTools = tasks.register('prepareDamda', Exec) {
+    workingDir rootDir
+    inputs.files(fileTree('../engine') { include '**/*.go', 'go.mod' }, '../tools/prepare.py')
+    outputs.dir(layout.buildDirectory.dir('generated/damda'))
+    def python = System.getenv('PYTHON') ?: (System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3')
+    commandLine python, 'tools/prepare.py'
+}
+
+android {
+    namespace 'kr.damda.android'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'kr.damda.android'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main {
+        jniLibs.srcDir 'build/generated/damda/jniLibs'
+        assets.srcDir 'build/generated/damda/assets'
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += ['**/*.so']
+        }
+    }
+    testOptions.unitTests {
+        includeAndroidResources = true
+        all {
+            maxHeapSize = '1500m'
+            systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+            if (System.getProperty('robolectric.dependency.dir')) systemProperty 'robolectric.dependency.dir', System.getProperty('robolectric.dependency.dir')
+        }
+    }
+}
+
+tasks.named('preBuild') { dependsOn prepareTools }
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.15.1'
+}

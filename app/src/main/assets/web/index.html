@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'none'; connect-src 'none'; img-src 'self' https://i.ytimg.com; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Damda</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="android.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.1A9 9 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="chain" viewBox="0 0 24 24"><path d="m9 15 6-6m-3.5-2.6 1.9-1.9a4.5 4.5 0 0 1 6.3 6.4l-3.1 3.2a4.5 4.5 0 0 1-4.4 1.1m.3 2.5-1.9 1.8a4.5 4.5 0 0 1-6.3-6.4l3.1-3.2a4.5 4.5 0 0 1 4.4-1.1"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="5" rx="1.7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3.5"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="17" cy="16" rx="3" ry="2.6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 18V6a2.5 2.5 0 0 1 2.6-2.5h4l2.7 2.8h7A2.6 2.6 0 0 1 21.5 9v9a2.5 2.5 0 0 1-2.6 2.4H5.1A2.5 2.5 0 0 1 2.5 18Z"/><path d="M3 10h18"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 2.8v12.6m-5-5 5 5 5-5M3.5 15.5v3c0 1.3.8 2.2 2.4 2.2h12.2c1.6 0 2.4-.9 2.4-2.2v-3"/></symbol>
+    <symbol id="retry" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h6"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5.5 5.5L20 6"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="mark.svg" width="30" height="30" alt="">Damda</div>
+    <div class="window-tools">
+      <button id="theme" aria-label="다크 모드"><svg><use href="#moon"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <form id="entry">
+      <svg><use href="#chain"/></svg>
+      <input id="links" type="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" inputmode="url" aria-label="YouTube 링크" placeholder="YouTube 링크를 입력하세요" spellcheck="false" autocomplete="off">
+      <button type="submit" class="sub" id="paste"><svg><use href="#clip"/></svg><span>붙여넣기</span></button>
+    </form>
+    <section id="queue" aria-label="다운로드 목록">
+      <button id="empty" aria-label="클립보드에서 여러 링크 붙여넣기">
+        <span id="wave"></span>
+        <img src="media.svg" width="280" height="132" alt="" draggable="false">
+        <strong>여러 링크도 한 번에</strong>
+        <span>줄바꿈이나 공백으로 구분해서 붙여넣으세요</span>
+      </button>
+      <div id="items" hidden>
+        <div class="toolbar">
+          <strong>다운로드 목록 <b id="count"></b></strong>
+          <span id="summary"></span>
+          <button id="clear" title="저장한 파일은 유지됩니다">목록 비우기</button>
+        </div>
+        <ul id="list"></ul>
+      </div>
+    </section>
+    <section class="settings" aria-label="저장 설정">
+      <div class="segmented" role="group" aria-label="저장 방식">
+        <button id="videoMode" aria-pressed="true"><svg><use href="#video"/></svg>동영상</button>
+        <button id="audioMode" aria-pressed="false"><svg><use href="#music"/></svg>오디오만</button>
+      </div>
+      <div id="choices"></div>
+      <div id="folderRow">
+        <label for="choose">저장 위치</label>
+        <div class="location">
+          <button id="open" title="저장 폴더 열기"><svg><use href="#folder"/></svg><span id="path"></span></button>
+          <button id="choose" class="sub">변경</button>
+        </div>
+      </div>
+    </section>
+    <button class="primary" id="download"><svg><use href="#save"/></svg><span>다운로드</span></button>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <template id="row">
+    <li>
+      <div class="poster"><svg><use href="#video"/></svg><img alt="" referrerpolicy="no-referrer" draggable="false"><small></small></div>
+      <div class="info">
+        <strong></strong>
+        <div class="description"></div>
+        <div class="track" hidden><div></div></div>
+      </div>
+      <button class="retry" title="다시 시도" aria-label="다시 시도" hidden><svg><use href="#retry"/></svg></button>
+      <button class="remove" aria-label="목록에서 삭제" title="목록에서 삭제"><svg><use href="#cross"/></svg></button>
+    </li>
+  </template>
+</body>
+</html>
