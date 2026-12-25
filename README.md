@@ -1,5 +1,7 @@
 # Damda Android
 
+**[APK 다운로드 · v1.0.0 · ARM64 · 54.1 MiB](https://raw.githubusercontent.com/dukong824/damit/downloads/v1.0.0/Damda-Android-1.0.0-arm64.apk)** · [릴리스 안내](https://github.com/dukong824/damit/releases/tag/v1.0.0) · [SHA-256](https://github.com/dukong824/damit/blob/downloads/v1.0.0/SHA256SUMS.txt)
+
 여러 YouTube 링크를 붙여 넣고 동영상 또는 오디오로 저장하는 안드로이드 앱입니다. 윈도우용 Damda의 화면과 Go 다운로드 엔진을 휴대폰에 맞게 옮겼습니다.
 
 | 동영상 | 여러 링크 | 오디오와 다크 모드 |
